@@ -98,6 +98,9 @@
   .item { font-family: Georgia, serif; font-size: 1.2rem; font-weight: 700; word-break: break-word; }
   .by { color: var(--muted); font-size: .93rem; margin-top: 2px; word-break: break-word; }
   .actions { display: flex; gap: 8px; margin-top: 10px; }
+  li.entry:not(.editing) { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center; }
+  li.entry:not(.editing) .actions { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; flex-wrap: nowrap; }
+  li.entry:not(.editing) .small { white-space: nowrap; }
   .small {
     font: inherit; font-size: .88rem; font-weight: 600; padding: 7px 12px; border-radius: 8px;
     border: 1.5px solid var(--line); background: #fff; color: var(--ink); cursor: pointer;
@@ -215,7 +218,7 @@
     entries.forEach((en) => {
       const li = document.createElement('li');
       const mine = en.owner === deviceId;
-      li.className = 'entry' + (mine ? ' mine' : '');
+      li.className = 'entry' + (mine ? ' mine' : '') + (editingId === en.id ? ' editing' : '');
 
       if (editingId === en.id) {
         const grid = document.createElement('div');
@@ -252,7 +255,7 @@
           const del = document.createElement('button');
           const confirming = confirmId === en.id;
           del.className = 'small danger' + (confirming ? ' confirm' : '');
-          del.textContent = confirming ? 'Tap again to remove' : 'Remove';
+          del.textContent = confirming ? 'Confirm?' : 'Remove';
           del.onclick = () => removeEntry(en);
           actions.append(edit, del);
           li.append(actions);
